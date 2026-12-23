@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Accueil — StageFlow Lite</title>
+</head>
+<body>
+<main>
+    <h1>Bienvenue sur StageFlow Lite</h1>
+    <p>Connecté en tant que <span th:text="${login}">utilisateur</span>.</p>
+    <p>Rôle : <span th:text="${role}">rôle</span>.</p>
+    <form method="post" th:action="@{/logout}">
+        <button type="submit">Se déconnecter</button>
+    </form>
+</main>
+</body>
+</html>

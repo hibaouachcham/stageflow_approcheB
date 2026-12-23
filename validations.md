@@ -1,0 +1,108 @@
+﻿# Registre des validations — StageFlow Lite (Approche B)
+
+Ce fichier conserve les décisions et validations du groupe pendant la préparation et le développement.
+
+Aucune étape ne peut être considérée comme terminée sans validation explicite.
+
+## 1. Règles
+
+- `VALIDÉ` : le plan est autorisé.
+- `VALIDÉ AVEC MODIFICATIONS :` : le plan est autorisé avec les modifications précisées.
+- `ACCEPTÉ` : le résultat est accepté.
+- `À REPRENDRE :` : le résultat nécessite une correction.
+
+Chaque validation doit être associée à une étape précise ou à une User Story.
+
+Une validation ne vaut jamais automatiquement pour les étapes suivantes.
+
+## 2. Préparation des documents de référence
+
+| Document | Plan validé | Résultat accepté | Statut |
+|---|---|---|---|
+| projet.md | Oui | Oui | Accepté |
+| specification.md | Oui | Oui | Accepté |
+| donnees.md | Oui | Oui | Accepté |
+| architecture.md | Oui | Oui | Accepté |
+
+## 3. Suivi détaillé des sprints
+
+| Sprint | User Story | Étape actuelle | Plan validé | Résultat accepté | Statut |
+|---|---|---|---|---|---|
+| Sprint 1 | US-01 | Tests exécutés et acceptés; prêt pour préparation du plan SonarQube | Oui | Oui | Prêt pour l’étape SonarQube |
+
+Chaque sprint doit également conserver ses traces dans `sprints/US-xx/`.
+
+### Commandes de compilation exécutées — US-01
+
+- `mvn -DskipTests compile` — `BUILD SUCCESS`; 20 classes de production compilées. La première tentative a échoué avant compilation, car le sandbox ne résolvait pas Maven Central; la même commande a ensuite réussi avec l’accès réseau autorisé.
+- `mvn -DskipTests test-compile` — `BUILD SUCCESS`; 6 fichiers de test compilés. L’option `-DskipTests` a empêché l’exécution des tests.
+
+### Exécution des tests US-01
+
+- Exécution ciblée : `mvn "-Duser.home=C:\Users\hp" "-Dmaven.repo.local=C:\Users\hp\.m2\repository" "-Dtest=AccessFlowEndToEndTest#invalidCredentialsAndMissingCsrfAreRejected,RepositorySecretScanTest" test` — `BUILD SUCCESS`; 3 tests exécutés, 3 réussis, 0 échec, 0 erreur, 0 ignoré.
+- Exécution complète : `mvn "-Duser.home=C:\Users\hp" "-Dmaven.repo.local=C:\Users\hp\.m2\repository" test` — `BUILD SUCCESS`; 15 tests exécutés, 15 réussis, 0 échec, 0 erreur, 0 ignoré.
+- Confirmation Surefire : les rapports `target/surefire-reports/TEST-*.xml` confirment `AccessScopeServiceTest` 4/4, `AccessFlowEndToEndTest` 4/4, `AccessScopeIntegrationTest` 5/5 et `RepositorySecretScanTest` 2/2. Aucun test n’est ignoré.
+- Traçabilité finale : US01-CA01 — `validLoginUsesCsrfRedirectAndSessionCookie` et `invalidCredentialsAndMissingCsrfAreRejected`; US01-CA02 — `demonstrationAccountsCoverRolesProgramsAndCompaniesWithoutPlaintextPasswords` et les connexions des rôles dans `AccessFlowEndToEndTest`; US01-CA03 — les 4 tests unitaires, les 5 tests d’intégration de périmètre et `anonymousAndOutOfScopeRequestsAreRefusedWithoutResourceDisclosure`; US01-CA04 — le test d’intégration des comptes encodés et les 2 tests de `RepositorySecretScanTest`. Tous ces tests ont réussi.
+- L’exécution initiale de `mvn test` avait donné `BUILD FAILURE`, avec 13/15 réussis et 2 échecs. Cet échec est conservé dans l’historique ci-dessous comme résultat initial; il a été suivi des corrections acceptées, des tests ciblés réussis et du résultat final complet 15/15. Les rapports détaillés Surefire sont sous `target/surefire-reports`.
+
+## 4. Historique des validations
+
+| Date | Étape / Sprint | Type de validation | Décision | Commentaire | Preuve |
+|---|---|---|---|---|---|
+| 2026-12-21 | Préparation projet.md | Plan | VALIDÉ | Rédaction de projet.md selon le besoin client et les choix exprimés par le groupe | Échange du 2026-12-21 |
+| 2026-12-21 | Préparation projet.md | Résultat | À REPRENDRE | Correction demandée pour la section 3, Modèle d’IA utilisé | Échange du 2026-12-21 |
+| 2026-12-21 | Correction projet.md, section 3 | Plan | VALIDÉ | Confirmer que le modèle et l’effort réels restent à préciser et ajouter les paramètres de référence de l’Approche A | Échange du 2026-12-21 |
+| 2026-12-21 | Préparation projet.md après correction | Résultat | ACCEPTÉ | Section 3 corrigée ; résultat accepté par le groupe | Échange du 2026-12-21 |
+| 2026-12-22 | Préparation specification.md | Plan | VALIDÉ | Rédiger les User Stories, critères d’acceptation, tests associés et couverture des exigences; consigner la clarification du groupe concernant le retour au brouillon après refus | Échange du 2026-12-22 |
+| 2026-12-22 | Préparation specification.md | Résultat | À REPRENDRE | Ajout demandé de la traçabilité RG-02 pour les transitions de statut des offres | Échange du 2026-12-22 |
+| 2026-12-22 | Correction specification.md — traçabilité RG-02 | Plan | VALIDÉ | Ajouter les critères et tests d’historisation dans US-02 et US-03, puis mettre à jour la couverture RG-02 | Échange du 2026-12-22 |
+| 2026-12-22 | Acceptation specification.md après correction | Résultat | ACCEPTÉ | Correction de RG-02 acceptée; les ambiguïtés documentées sont conservées pour les étapes ultérieures | Échange du 2026-12-22 |
+| 2026-12-22 | Préparation donnees.md | Plan | VALIDÉ | Décrire les entités, attributs, relations, cardinalités, contraintes, cycles de vie et traçabilité aux User Stories; conserver les ambiguïtés sans les trancher | Échange du 2026-12-22 |
+| 2026-12-22 | Préparation donnees.md | Résultat | À REPRENDRE | Préciser l’auteur des changements de statut automatiques déclenchés par une action utilisateur | Échange du 2026-12-22 |
+| 2026-12-22 | Correction donnees.md — auteur des changements automatiques | Plan | VALIDÉ | Préciser uniquement que l’auteur est l’utilisateur à l’origine de l’action déclenchante | Échange du 2026-12-22 |
+| 2026-12-22 | Acceptation donnees.md après correction | Résultat | ACCEPTÉ | Précision conforme; les ambiguïtés restantes sont conservées sans décision arbitraire | Échange du 2026-12-22 |
+| 2026-12-22 | Préparation architecture.md | Plan | VALIDÉ | Décrire l’architecture en couches, les composants, dépendances, sécurité, erreurs et organisation proposée des packages sans ajouter de technologie | Échange du 2026-12-22 |
+| 2026-12-22 | Préparation architecture.md | Résultat | À REPRENDRE | Remplacer le sous-package domain/application par domain/candidature dans la section 8 | Échange du 2026-12-22 |
+| 2026-12-22 | Correction architecture.md — sous-package candidature | Plan | VALIDÉ | Remplacer uniquement domain/application par domain/candidature dans la section 8 | Échange du 2026-12-22 |
+| 2026-12-22 | Acceptation architecture.md après correction | Résultat | ACCEPTÉ | Correction du sous-package acceptée; aucune autre section modifiée | Échange du 2026-12-22 |
+| 2026-12-22 | Sprint 1 - US-01, plan implementation | Plan | VALIDE | Package racine ma.stageflow; Java 21, Spring Boot 3.5.16, composants geres par BOM Boot, Maven 3.10.3; perimetre US-01 | Echange du 2026-12-22 |
+| 2026-12-22 | Sprint 1 - US-01, plan de tests | Plan | VALIDE | Tests unitaires, integration et bout en bout relies a US01-CA01 a CA04; point de controle E2E uniquement en environnement de test | Echange du 2026-12-22 |
+| 2026-12-22 | Sprint 1 - US-01, contrats techniques du plan de tests | Plan | VALIDÉ | Accès résolu depuis les associations réelles; secrets demo fournis par environnement; tests HTTP couvrant cookies, CSRF, redirections et refus; starter-test scope test au socle | Échange du 2026-12-22 |
+| 2026-12-22 | Sprint 1 - US-01, plan de correction des tests | Plan | VALIDÉ | Corriger le CSRF et CA03 E2E; vérifier les rattachements réels; scanner les secrets littéraux; renforcer le contrôle de session et corriger la matrice | Échange du 2026-12-22 |
+| 2026-12-22 | Sprint 1 - US-01, corrections et preparation des tests | Resultat | ACCEPTE | Corrections et tracabilite acceptees; compilation et execution non effectuees, aucune validation par execution | Echange du 2026-12-22 |
+| 2026-12-22 | Sprint 1 - US-01, plan de correction conformité | Plan | VALIDÉ | Restreindre l’initialiseur aux profils demo/test; actualiser les traces de compilation et documenter les frontières architecturales et le mapping HTTP futur | Échange du 2026-12-22 |
+| 2026-12-22 | Sprint 1 - US-01, correction conformité | Résultat | ACCEPTÉ | `DemoAccountInitializer` restreint aux profils demo/test; documentation actualisée; tests non relancés et aucune compilation exécutée pendant cette correction | Échange du 2026-12-22 |
+| 2026-12-22 | Sprint 1 - US-01, exécution des tests | Plan | VALIDÉ | Exécuter `mvn test`; vérifier les 15 tests dans Surefire, distinguer build et tests et relier les résultats à CA01–CA04; aucune correction automatique | Échange du 2026-12-22 |
+| 2026-12-22 | Sprint 1 - US-01, exécution initiale des tests | Résultat initial — historique conservé | BUILD FAILURE (13/15) | Exécution initiale : 15 tests, 13 réussis et 2 échoués; échec CSRF et faux positifs du scan. Ce résultat a été suivi d’un plan de correction validé et de la réexécution finale acceptée à 15/15 | Rapports Surefire initiaux; échange du 2026-12-22 |
+| 2026-12-22 | Sprint 1 - US-01, correction des deux échecs et réexécution | Plan | VALIDÉ AVEC MODIFICATIONS | Autoriser les dispatchs ERROR sans relâcher CSRF; corriger le scan des secrets avec cas de régression; exécuter d’abord les tests ciblés puis `mvn test` | Échange du 2026-12-22 |
+| 2026-12-22 | Sprint 1 - US-01, correction des deux échecs et réexécution | Résultat | ACCEPTÉ | Tests ciblés 3/3 réussis; suite complète `mvn test` 15/15 réussis; 0 échec, 0 erreur, 0 ignoré. Surefire confirme les résultats; CA01 à CA04 couvertes | Rapports `target/surefire-reports`; échange du 2026-12-22 |
+
+## 5. Gestion des corrections
+
+Pour chaque décision `À REPRENDRE :` :
+
+1. Identifier le problème.
+2. Proposer un plan de correction.
+3. Attendre la validation du nouveau plan.
+4. Effectuer uniquement les corrections autorisées.
+5. Présenter le résultat.
+6. Attendre `ACCEPTÉ`.
+
+Conserver l'historique des décisions précédentes.
+
+## 6. Règle de mise à jour
+
+Après chaque validation explicite du groupe, mettre à jour ce registre avec :
+
+- La date.
+- L'étape ou le sprint concerné.
+- Le type de validation.
+- La décision.
+- Les éventuelles modifications demandées.
+- La référence aux preuves disponibles.
+
+Ne jamais enregistrer une validation qui n'a pas été explicitement donnée par le groupe.
+
+Ne jamais modifier rétroactivement une décision sans conserver sa trace.
+| 2026-12-22 | Sprint 1 - US-01, plan implementation avec precisions DemoAccountInitializer | Plan | VALIDE AVEC MODIFICATIONS | Implementer US-01; initialisation idempotente, references avant comptes, encodage, verification des rattachements, aucun mot de passe dans les logs | Echange du 2026-12-22 |
+| 2026-12-23 | Sprint 1 - US-01, journal IA | Résultat | ACCEPTÉ | Journal accepté; interventions humaines et de Codex distinguées, aucune interaction inventée, informations indisponibles marquées non documentées ou à confirmer | `sprints/US-01/AIlog.md`; échange du 2026-12-23 |
