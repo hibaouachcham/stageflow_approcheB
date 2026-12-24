@@ -106,3 +106,5 @@ Ne jamais enregistrer une validation qui n'a pas été explicitement donnée par
 Ne jamais modifier rétroactivement une décision sans conserver sa trace.
 | 2026-12-22 | Sprint 1 - US-01, plan implementation avec precisions DemoAccountInitializer | Plan | VALIDE AVEC MODIFICATIONS | Implementer US-01; initialisation idempotente, references avant comptes, encodage, verification des rattachements, aucun mot de passe dans les logs | Echange du 2026-12-22 |
 | 2026-12-23 | Sprint 1 - US-01, journal IA | Résultat | ACCEPTÉ | Journal accepté; interventions humaines et de Codex distinguées, aucune interaction inventée, informations indisponibles marquées non documentées ou à confirmer | `sprints/US-01/AIlog.md`; échange du 2026-12-23 |
+| 2026-12-23 | Sprint 1 - US-01, analyse SonarQube (lancée manuellement) | Résultat | ACCEPTÉ | Quality Gate local PASSED. Par : Hiba (pilote) | sprints/US-01/bilan.md |
+| 2026-12-23 | Sprint 1 - US-01, bilan | Résultat | ACCEPTÉ | Bilan relu. Par : Hiba (pilote) | sprints/US-01/bilan.md |
