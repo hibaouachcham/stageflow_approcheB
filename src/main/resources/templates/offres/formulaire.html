@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${edition} ? 'Modifier une offre — StageFlow Lite' : 'Créer une offre — StageFlow Lite'">
+        Offre — StageFlow Lite
+    </title>
+</head>
+<body>
+<main>
+    <h1 th:text="${edition} ? 'Modifier une offre' : 'Créer une offre'">Offre</h1>
+    <p th:if="${erreur}" role="alert" th:text="${erreur}"></p>
+    <form th:object="${form}"
+          th:action="${edition} ? @{/offres/{id}/modifier(id=${offreId})} : @{/offres}"
+          method="post">
+        <label for="titre">Titre</label>
+        <input id="titre" type="text" th:field="*{titre}" required>
+
+        <label for="description">Description</label>
+        <textarea id="description" th:field="*{description}" required></textarea>
+
+        <label for="filiereCiblee">Filière ciblée</label>
+        <select id="filiereCiblee" th:field="*{filiereCiblee}" required>
+            <option value="">Choisir une filière</option>
+            <option th:each="filiere : ${filieres}" th:value="${filiere.identifiant}"
+                    th:text="${filiere.libelle}"></option>
+        </select>
+
+        <label for="dureeSemaines">Durée en semaines</label>
+        <input id="dureeSemaines" type="number" th:field="*{dureeSemaines}" required>
+
+        <label for="lieu">Lieu</label>
+        <input id="lieu" type="text" th:field="*{lieu}" required>
+
+        <label for="nombrePostes">Nombre de postes</label>
+        <input id="nombrePostes" type="number" th:field="*{nombrePostes}" required>
+
+        <button type="submit">Enregistrer</button>
+    </form>
+    <a th:href="@{/offres}">Retour aux offres</a>
+</main>
+</body>
+</html>
