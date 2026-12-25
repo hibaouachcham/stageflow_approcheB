@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mes offres — StageFlow Lite</title>
+</head>
+<body>
+<main>
+    <h1>Offres de mon entreprise</h1>
+    <p th:if="${message}" role="status" th:text="${message}"></p>
+    <p><a th:href="@{/offres/nouvelle}">Créer une offre</a></p>
+    <p th:if="${#lists.isEmpty(offres)}">Aucune offre n’est enregistrée.</p>
+    <ul th:unless="${#lists.isEmpty(offres)}">
+        <li th:each="offre : ${offres}">
+            <h2 th:text="${offre.titre}">Titre de l’offre</h2>
+            <p th:text="${offre.description}">Description de l’offre</p>
+            <p>Filière : <span th:text="${offre.filiereCiblee.libelle}">Filière</span></p>
+            <p>Durée : <span th:text="${offre.dureeSemaines}">12</span> semaines</p>
+            <p>Lieu : <span th:text="${offre.lieu}">Rabat</span></p>
+            <p>Postes : <span th:text="${offre.nombrePostes}">2</span></p>
+            <p>Statut : <span th:text="${offre.statut}">BROUILLON</span></p>
+            <a th:href="@{/offres/{id}/modifier(id=${offre.id})}">Modifier</a>
+            <form th:if="${offre.statut.name() == 'BROUILLON'}"
+                  th:action="@{/offres/{id}/soumettre(id=${offre.id})}" method="post">
+                <button type="submit">Soumettre au responsable</button>
+            </form>
+        </li>
+    </ul>
+</main>
+</body>
+</html>

@@ -49,6 +49,12 @@
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <groupId>com.tngtech.archunit</groupId>
+            <artifactId>archunit-junit5</artifactId>
+            <version>1.5.1</version>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>
@@ -98,6 +104,25 @@
                             <includes>
                                 <include>ma/stageflow/application/service/AccessScopeService*</include>
                                 <include>ma/stageflow/persistence/AccessScopeRepositoryAdapter*</include>
+                            </includes>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>report-business-us02</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                        <configuration>
+                            <formats>
+                                <format>XML</format>
+                                <format>HTML</format>
+                            </formats>
+                            <outputDirectory>${project.build.directory}/site/jacoco-business-us02</outputDirectory>
+                            <includes>
+                                <include>ma/stageflow/application/service/OffreService*</include>
+                                <include>ma/stageflow/domain/offer/Offre*</include>
+                                <include>ma/stageflow/domain/statushistory/HistoriqueStatut*</include>
                             </includes>
                         </configuration>
                     </execution>
