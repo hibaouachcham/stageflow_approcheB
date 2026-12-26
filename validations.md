@@ -1,4 +1,4 @@
-﻿# Registre des validations — StageFlow Lite (Approche B)
+# Registre des validations — StageFlow Lite (Approche B)
 
 Ce fichier conserve les décisions et validations du groupe pendant la préparation et le développement.
 
