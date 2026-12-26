@@ -49,6 +49,9 @@ public class Offre {
     @Column(nullable = false, length = 24)
     private StatutOffre statut;
 
+    @Column(name = "motif_refus", length = 1000)
+    private String motifRefus;
+
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "tuteur_proprietaire_id", nullable = false)
     private User tuteurProprietaire;
@@ -107,7 +110,35 @@ public class Offre {
         HistoriqueStatut history = new HistoriqueStatut(
                 this, auteur, dateHeure, statut, StatutOffre.SOUMISE);
         historiqueStatuts.add(history);
+        motifRefus = null;
         statut = StatutOffre.SOUMISE;
+    }
+
+    public void publier(User auteur, Instant dateHeure) {
+        if (statut != StatutOffre.SOUMISE) {
+            throw new IllegalStateException("Seule une offre soumise peut être publiée.");
+        }
+        HistoriqueStatut history = new HistoriqueStatut(
+                this, auteur, dateHeure, statut, StatutOffre.PUBLIEE);
+        historiqueStatuts.add(history);
+        statut = StatutOffre.PUBLIEE;
+    }
+
+    public void refuser(User auteur, Instant dateHeure, String motifRefus) {
+        if (statut != StatutOffre.SOUMISE) {
+            throw new IllegalStateException("Seule une offre soumise peut être refusée.");
+        }
+        if (motifRefus == null || motifRefus.isBlank()) {
+            throw new IllegalArgumentException("Le motif de refus est obligatoire.");
+        }
+        if (motifRefus.length() > 1000) {
+            throw new IllegalArgumentException("Le motif de refus ne peut pas dépasser 1000 caractères.");
+        }
+        HistoriqueStatut history = new HistoriqueStatut(
+                this, auteur, dateHeure, statut, StatutOffre.BROUILLON, motifRefus);
+        historiqueStatuts.add(history);
+        this.motifRefus = motifRefus;
+        statut = StatutOffre.BROUILLON;
     }
 
     public UUID getId() {
@@ -136,6 +167,10 @@ public class Offre {
 
     public StatutOffre getStatut() {
         return statut;
+    }
+
+    public String getMotifRefus() {
+        return motifRefus;
     }
 
     public User getTuteurProprietaire() {

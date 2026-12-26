@@ -1,6 +1,7 @@
 package ma.stageflow.persistence.repository;
 
 import ma.stageflow.domain.offer.Offre;
+import ma.stageflow.domain.offer.StatutOffre;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -20,4 +21,8 @@ public interface OffreRepository extends JpaRepository<Offre, UUID> {
 
     @EntityGraph(attributePaths = {"tuteurProprietaire", "entreprise", "filiereCiblee"})
     List<Offre> findAllByEntreprise_IdentifiantOrderByTitreAsc(String companyId);
+
+    @EntityGraph(attributePaths = {"tuteurProprietaire", "entreprise", "filiereCiblee"})
+    List<Offre> findAllByFiliereCiblee_IdentifiantAndStatutOrderByTitreAsc(
+            String programId, StatutOffre status);
 }

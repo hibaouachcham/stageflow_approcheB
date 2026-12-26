@@ -20,6 +20,9 @@
             <p>Lieu : <span th:text="${offre.lieu}">Rabat</span></p>
             <p>Postes : <span th:text="${offre.nombrePostes}">2</span></p>
             <p>Statut : <span th:text="${offre.statut}">BROUILLON</span></p>
+            <p th:if="${offre.statut.name() == 'BROUILLON' and offre.motifRefus != null}">
+                Motif de refus : <span th:text="${offre.motifRefus}">Motif de refus</span>
+            </p>
             <a th:href="@{/offres/{id}/modifier(id=${offre.id})}">Modifier</a>
             <form th:if="${offre.statut.name() == 'BROUILLON'}"
                   th:action="@{/offres/{id}/soumettre(id=${offre.id})}" method="post">
