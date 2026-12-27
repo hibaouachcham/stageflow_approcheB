@@ -69,9 +69,9 @@ L’audit a également relevé que le lien **Modifier** reste affiché dans la l
 
 `mvn clean verify` n’a pas été exécuté pendant cette clôture. La commande complète `mvn ... test` a réussi avec 79 tests et le rapport JaCoCo US-03 a été régénéré. Aucune durée active fiable n’a été mesurée.
 
-## Durée
+## Durée estimée
 
-Aucune durée active fiable n’a été mesurée ou consignée; aucune estimation n’est ajoutée.
+Durée estimée : environ 3 heures de réalisation et de travail actif. Il s’agit d’une estimation déclarative, et non d’un chronométrage continu.
 
 ## État
 

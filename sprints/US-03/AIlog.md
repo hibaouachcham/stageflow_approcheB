@@ -4,6 +4,8 @@
 
 Ce journal retrace les interventions assistées par IA liées à US-03 à partir des échanges et résultats disponibles dans la session. Il ne reconstitue pas les prompts qui ne sont pas conservés. Les validations consignées ici correspondent aux décisions explicitement données par le groupe; ce journal ne constitue pas une validation supplémentaire.
 
+Pilote du sprint : Aya El Azzouzi.
+
 ## Décisions du groupe appliquées
 
 - US-03 porte sur l’examen par le responsable des offres soumises de sa filière : publication ou refus motivé.
