@@ -97,6 +97,17 @@ Chaque sprint doit également conserver ses traces dans `sprints/US-xx/`.
 | 2026-12-25 | Sprint 2 - US-02, exécution finale des tests | Résultat | ACCEPTÉ | `mvn clean verify` : 40 tests exécutés, 40 réussis, 0 échec, 0 erreur, 0 ignoré | `sprints/US-02/tests.md`; échange du 2026-12-25 |
 | 2026-12-25 | Sprint 2 - US-02, bilan et journal IA | Résultat | ACCEPTÉ | Bilan et AIlog acceptés; CA01 à CA05 satisfaits; bornes métier de durée et de nombre de postes et correspondance du Quality Gate local avec celui du cours restent à confirmer | `sprints/US-02/bilan.md`, `sprints/US-02/AIlog.md`; échange du 2026-12-25 |
 | 2026-12-25 | Sprint 2 - US-02, validation finale du sprint par le binôme | Résultat | ACCEPTÉ | Sprint vérifié après le push. Par : Aya (validation) | Pull request #2 |
+| 2026-12-26 | Sprint 3 - US-03, tests complémentaires de `OffreExamenServiceTest` | Plan | VALIDÉ | Ajouter trois méthodes : un test paramétré pour acteur nul, acteur non authentifié et acteur authentifié sans nom; un compte persistant avec un rôle différent de `RESPONSABLE`; et un compte `RESPONSABLE` sans filière. Aucun test d’identifiant nul à cette étape | Échange du 2026-12-26 |
+| 2026-12-26 | Sprint 3 - US-03, ajout des tests complémentaires du service | Revue du diff | ACCEPTÉ | Diff accepté avant l’exécution autorisée : trois méthodes ajoutées, dont un test paramétré avec trois cas. Cette acceptation porte sur les ajouts au test, pas sur un résultat d’exécution | `src/test/java/ma/stageflow/application/service/OffreExamenServiceTest.java`; échange du 2026-12-26 |
+| 2026-12-26 | Sprint 3 - US-03, renforcement du test de l’historique | Plan | VALIDÉ AVEC MODIFICATIONS | Ajouter le parcours soumission, refus et nouvelle soumission; vérifier les trois événements, les auteurs rechargés, les dates dans l’intervalle et chronologiques, les statuts et les motifs après `flush()` puis `clear()` | Échange du 2026-12-26 |
+| 2026-12-26 | Sprint 3 - US-03, test complémentaire et vérifications | Résultat | ACCEPTÉ | Test d’intégration 11/11; tests US-03 39/39 (4 domaine, 14 service, 11 intégration et 10 bout en bout); suite complète 79/79, 0 échec, 0 erreur, 0 ignoré. JaCoCo : 415/445 instructions (93,26 %), 111/119 lignes (93,28 %) et 24/26 branches (92,31 %). `target/jacoco.exec` est partagé; ces compteurs ne sont pas exclusivement propres à US-03. L’acceptation porte sur l’intervention technique, pas sur les documents en cours de revue | Rapports Surefire et JaCoCo sous `target/`, `sprints/US-03/tests.md`; échange du 2026-12-26 |
+| 2026-12-26 | Sprint 3 - US-03, clôture documentaire | Plan | VALIDÉ | Actualiser le bilan, les tests, le journal IA et ce registre; préserver les limites sur le Quality Gate, la H2 manuelle et le lien Modifier; attendre l’acceptation documentaire du groupe | Échange du 2026-12-26 |
+| 2026-12-26 | Sprint 3 - US-03, clôture documentaire | Résultat | ACCEPTÉ | Bilan, tests, AIlog et registre acceptés par le groupe; limites sur le Quality Gate, la H2 manuelle et le lien Modifier conservées | `sprints/US-03/bilan.md`, `sprints/US-03/tests.md`, `sprints/US-03/AIlog.md`; échange du 2026-12-26 |
+| 2026-12-27 | Sprint 3 - US-03, durée estimée et pilote du sprint dans le bilan et le journal IA | Plan | VALIDÉ | Remplacer la section de durée par une estimation déclarative d’environ 3 heures de réalisation et de travail actif, sans chronométrage continu; ajouter Aya El Azzouzi comme pilote dans une section appropriée du journal IA | Échange du 2026-12-27 |
+
+### Résultat SonarQube rapporté — US-03
+
+L’équipe a rapporté que l’analyse US-03 avait réussi. Le Quality Gate n’a pas été confirmé indépendamment; aucun statut `PASSED` n’est affirmé pour US-03. Références : `sprints/US-03/bilan.md`, `sprints/US-03/AIlog.md` et échange du 2026-12-26.
 
 ## 5. Gestion des corrections
 
@@ -125,16 +136,3 @@ Après chaque validation explicite du groupe, mettre à jour ce registre avec :
 Ne jamais enregistrer une validation qui n'a pas été explicitement donnée par le groupe.
 
 Ne jamais modifier rétroactivement une décision sans conserver sa trace.
-
-## 7. Historique des validations — Sprint 3 / US-03
-
-| Date | Étape / Sprint | Type de validation | Décision | Commentaire | Preuve |
-|---|---|---|---|---|---|
-| 2026-12-26 | Sprint 3 - US-03, renforcement du test de l’historique | Plan | VALIDÉ AVEC MODIFICATIONS | Ajouter le parcours soumission, refus et nouvelle soumission; vérifier les trois événements, les auteurs rechargés, les dates dans l’intervalle et chronologiques, les statuts et les motifs après `flush()` puis `clear()` | Échange du 2026-12-26 |
-| 2026-12-26 | Sprint 3 - US-03, test complémentaire et vérifications | Résultat | ACCEPTÉ | Test d’intégration 11/11; tests US-03 39/39 (4 domaine, 14 service, 11 intégration et 10 bout en bout); suite complète 79/79, 0 échec, 0 erreur, 0 ignoré. JaCoCo : 415/445 instructions (93,26 %), 111/119 lignes (93,28 %) et 24/26 branches (92,31 %). `target/jacoco.exec` est partagé; ces compteurs ne sont pas exclusivement propres à US-03. L’acceptation porte sur l’intervention technique, pas sur les documents en cours de revue | Rapports Surefire et JaCoCo sous `target/`, `sprints/US-03/tests.md`; échange du 2026-12-26 |
-| 2026-12-26 | Sprint 3 - US-03, clôture documentaire | Plan | VALIDÉ | Actualiser le bilan, les tests, le journal IA et ce registre; préserver les limites sur le Quality Gate, la H2 manuelle et le lien Modifier; attendre l’acceptation documentaire du groupe | Échange du 2026-12-26 |
-| 2026-12-26 | Sprint 3 - US-03, clôture documentaire | Résultat | ACCEPTÉ | Bilan, tests, AIlog et registre acceptés par le groupe; limites sur le Quality Gate, la H2 manuelle et le lien Modifier conservées | `sprints/US-03/bilan.md`, `sprints/US-03/tests.md`, `sprints/US-03/AIlog.md`; échange du 2026-12-26 |
-
-### Résultat SonarQube rapporté — US-03
-
-L’équipe a rapporté que l’analyse US-03 avait réussi. Le Quality Gate n’a pas été confirmé indépendamment; aucun statut `PASSED` n’est affirmé pour US-03. Références : `sprints/US-03/bilan.md`, `sprints/US-03/AIlog.md` et échange du 2026-12-26.
