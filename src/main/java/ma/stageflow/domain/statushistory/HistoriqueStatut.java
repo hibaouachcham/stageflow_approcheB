@@ -44,16 +44,25 @@ public class HistoriqueStatut {
     @Column(name = "nouveau_statut", nullable = false, length = 24)
     private StatutOffre nouveauStatut;
 
+    @Column(name = "motif_refus", length = 1000)
+    private String motifRefus;
+
     protected HistoriqueStatut() {
     }
 
     public HistoriqueStatut(Offre offre, User auteur, Instant dateHeure,
                             StatutOffre ancienStatut, StatutOffre nouveauStatut) {
+        this(offre, auteur, dateHeure, ancienStatut, nouveauStatut, null);
+    }
+
+    public HistoriqueStatut(Offre offre, User auteur, Instant dateHeure,
+                            StatutOffre ancienStatut, StatutOffre nouveauStatut, String motifRefus) {
         this.offre = offre;
         this.auteur = auteur;
         this.dateHeure = dateHeure;
         this.ancienStatut = ancienStatut;
         this.nouveauStatut = nouveauStatut;
+        this.motifRefus = motifRefus;
     }
 
     public User getAuteur() {
@@ -70,6 +79,10 @@ public class HistoriqueStatut {
 
     public StatutOffre getNouveauStatut() {
         return nouveauStatut;
+    }
+
+    public String getMotifRefus() {
+        return motifRefus;
     }
 
     public Offre getOffre() {

@@ -19,5 +19,7 @@ public interface OffreWorkflowRepository {
 
     List<Offre> findOffersByCompanyId(String companyId);
 
+    List<Offre> findSubmittedOffersByProgramId(String programId);
+
     Offre saveOffer(Offre offer);
 }

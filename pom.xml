@@ -126,6 +126,25 @@
                             </includes>
                         </configuration>
                     </execution>
+                    <execution>
+                        <id>report-business-us03</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                        <configuration>
+                            <formats>
+                                <format>XML</format>
+                                <format>HTML</format>
+                            </formats>
+                            <outputDirectory>${project.build.directory}/site/jacoco-business-us03</outputDirectory>
+                            <includes>
+                                <include>ma/stageflow/application/service/OffreExamenService.class</include>
+                                <include>ma/stageflow/domain/offer/Offre.class</include>
+                                <include>ma/stageflow/domain/statushistory/HistoriqueStatut.class</include>
+                            </includes>
+                        </configuration>
+                    </execution>
                 </executions>
             </plugin>
         </plugins>

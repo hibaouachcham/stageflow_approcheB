@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Offres soumises — StageFlow Lite</title>
+</head>
+<body>
+<main>
+    <h1>Offres soumises de ma filière</h1>
+    <p th:if="${message}" role="status" th:text="${message}"></p>
+    <p th:if="${erreur}" role="alert" th:text="${erreur}"></p>
+    <p th:if="${#lists.isEmpty(offres)}">Aucune offre soumise n’est à examiner.</p>
+    <ul th:unless="${#lists.isEmpty(offres)}">
+        <li th:each="offre : ${offres}">
+            <h2 th:text="${offre.titre}">Titre de l’offre</h2>
+            <p th:text="${offre.description}">Description de l’offre</p>
+            <p>Entreprise : <span th:text="${offre.entreprise.libelle}">Entreprise</span></p>
+            <p>Filière : <span th:text="${offre.filiereCiblee.libelle}">Filière</span></p>
+            <p>Lieu : <span th:text="${offre.lieu}">Rabat</span></p>
+            <form th:action="@{/responsable/offres/{id}/publier(id=${offre.id})}" method="post">
+                <button type="submit">Publier l’offre</button>
+            </form>
+            <form th:action="@{/responsable/offres/{id}/refuser(id=${offre.id})}" method="post">
+                <label th:for="${'motifRefus-' + offre.id}">Motif du refus</label>
+                <textarea th:id="${'motifRefus-' + offre.id}" name="motifRefus"
+                          maxlength="1000" required></textarea>
+                <button type="submit">Refuser l’offre</button>
+            </form>
+        </li>
+    </ul>
+</main>
+</body>
+</html>

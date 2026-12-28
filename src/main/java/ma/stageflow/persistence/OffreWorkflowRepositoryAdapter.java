@@ -3,6 +3,7 @@ package ma.stageflow.persistence;
 import ma.stageflow.application.port.OffreWorkflowRepository;
 import ma.stageflow.domain.filiere.Filiere;
 import ma.stageflow.domain.offer.Offre;
+import ma.stageflow.domain.offer.StatutOffre;
 import ma.stageflow.domain.user.User;
 import ma.stageflow.persistence.repository.FiliereRepository;
 import ma.stageflow.persistence.repository.OffreRepository;
@@ -51,6 +52,12 @@ public class OffreWorkflowRepositoryAdapter implements OffreWorkflowRepository {
     @Override
     public List<Offre> findOffersByCompanyId(String companyId) {
         return offers.findAllByEntreprise_IdentifiantOrderByTitreAsc(companyId);
+    }
+
+    @Override
+    public List<Offre> findSubmittedOffersByProgramId(String programId) {
+        return offers.findAllByFiliereCiblee_IdentifiantAndStatutOrderByTitreAsc(
+                programId, StatutOffre.SOUMISE);
     }
 
     @Override
