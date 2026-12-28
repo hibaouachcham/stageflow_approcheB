@@ -104,6 +104,7 @@ Chaque sprint doit également conserver ses traces dans `sprints/US-xx/`.
 | 2026-12-26 | Sprint 3 - US-03, clôture documentaire | Plan | VALIDÉ | Actualiser le bilan, les tests, le journal IA et ce registre; préserver les limites sur le Quality Gate, la H2 manuelle et le lien Modifier; attendre l’acceptation documentaire du groupe | Échange du 2026-12-26 |
 | 2026-12-26 | Sprint 3 - US-03, clôture documentaire | Résultat | ACCEPTÉ | Bilan, tests, AIlog et registre acceptés par le groupe; limites sur le Quality Gate, la H2 manuelle et le lien Modifier conservées | `sprints/US-03/bilan.md`, `sprints/US-03/tests.md`, `sprints/US-03/AIlog.md`; échange du 2026-12-26 |
 | 2026-12-27 | Sprint 3 - US-03, durée estimée et pilote du sprint dans le bilan et le journal IA | Plan | VALIDÉ | Remplacer la section de durée par une estimation déclarative d’environ 3 heures de réalisation et de travail actif, sans chronométrage continu; ajouter Aya El Azzouzi comme pilote dans une section appropriée du journal IA | Échange du 2026-12-27 |
+| 2026-12-28 | Sprint 3 - US-03, validation finale du sprint par le binôme | Résultat | ACCEPTÉ | Sprint vérifié après le push. Par : Salma (validation) | Pull request #3 |
 
 ### Résultat SonarQube rapporté — US-03
 
