@@ -21,9 +21,7 @@ public class StageFlowUserDetailsService implements UserDetailsService {
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         User user = users.findByLogin(username)
                 .orElseThrow(() -> new UsernameNotFoundException("Identifiants invalides."));
-        return org.springframework.security.core.userdetails.User.withUsername(user.getLogin())
-                .password(user.getPasswordHash())
-                .roles(user.getRole().name())
-                .build();
+        return new StageFlowPrincipal(user.getId(), user.getLogin(),
+                user.getPasswordHash(), user.getRole().name());
     }
 }
