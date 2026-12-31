@@ -1,4 +1,4 @@
-# Registre des validations — StageFlow Lite (Approche B)
+﻿# Registre des validations — StageFlow Lite (Approche B)
 
 Ce fichier conserve les décisions et validations du groupe pendant la préparation et le développement.
 
@@ -135,6 +135,8 @@ Chaque sprint doit également conserver ses traces dans `sprints/US-xx/`.
 | 2026-12-31 | Sprint 5 - US-05, compte rendu SonarQube | Résultat | ACCEPTÉ | Le groupe accepte les résultats communiqués : Quality Gate Passed, couverture du nouveau code 96,5 %, duplications 0 %, nouveaux problèmes 0 et Security Hotspots 0. Les avertissements `sonar.java.libraries` vide et `Missing blame information` sont conservés comme limites expliquées; aucune correction de fichier ni aucun commit n’est demandé ici | Échange du groupe du 2026-12-31 |
 | 2026-12-31 | Sprint 5 - US-05, plan de clôture documentaire | Plan | VALIDÉ | Créer `sprints/US-05/tests.md`, `sprints/US-05/bilan.md` et `sprints/US-05/AIlog.md`, puis compléter le présent registre; consigner la durée réelle déclarée de 2 h, les résultats acceptés et les limites connues. Ne modifier aucune source, aucun test, `pom.xml` ni autre dossier de sprint; aucun commit ni push | Échange du groupe du 2026-12-31 |
 | 2026-12-31 | Sprint 5 - US-05, livrables de clôture documentaire | Résultat | EN ATTENTE | Les documents ont été préparés conformément au plan validé. La clôture documentaire et le sprint ne sont pas marqués acceptés avant examen explicite du groupe | `sprints/US-05/tests.md`, `sprints/US-05/bilan.md`, `sprints/US-05/AIlog.md`; présent registre |
+| 2026-12-31 | Sprint 5 - US-05, livrables de clôture documentaire | Résultat | ACCEPTÉ | Documents examinés et acceptés par le groupe | `sprints/US-05/` |
+| 2026-12-31 | Sprint 5 - US-05, validation finale du sprint par le binôme | Résultat | ACCEPTÉ | Sprint vérifié après le push. Par : Aïcha (validation) | Pull request #5 |
 
 ### Résultat SonarQube rapporté — US-03
 
