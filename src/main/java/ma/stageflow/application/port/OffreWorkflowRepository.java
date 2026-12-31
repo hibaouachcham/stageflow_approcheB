@@ -21,5 +21,7 @@ public interface OffreWorkflowRepository {
 
     List<Offre> findSubmittedOffersByProgramId(String programId);
 
+    List<Offre> findPublishedOffersByProgramIdAndFilters(String programId, String keyword, String location);
+
     Offre saveOffer(Offre offer);
 }

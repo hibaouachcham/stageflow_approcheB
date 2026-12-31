@@ -61,6 +61,23 @@ public class OffreWorkflowRepositoryAdapter implements OffreWorkflowRepository {
     }
 
     @Override
+    public List<Offre> findPublishedOffersByProgramIdAndFilters(String programId,
+                                                                 String keyword,
+                                                                 String location) {
+        return offers.searchPublishedOffers(programId, StatutOffre.PUBLIEE,
+                escapeLikeLiteral(keyword), escapeLikeLiteral(location));
+    }
+
+    private String escapeLikeLiteral(String value) {
+        if (value == null) {
+            return null;
+        }
+        return value.replace("!", "!!")
+                .replace("%", "!%")
+                .replace("_", "!_");
+    }
+
+    @Override
     @Transactional
     public Offre saveOffer(Offre offer) {
         return offers.save(offer);

@@ -21,6 +21,7 @@ public class SecurityConfiguration {
         http.authorizeHttpRequests(authorize -> authorize
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers("/login").permitAll()
+                        .requestMatchers("/etudiant/offres", "/etudiant/offres/**").hasRole("ETUDIANT")
                         .anyRequest().authenticated())
                 .formLogin(form -> form
                         .loginPage("/login")
