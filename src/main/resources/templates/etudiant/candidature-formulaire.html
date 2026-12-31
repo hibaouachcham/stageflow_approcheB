@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Candidater à une offre — StageFlow Lite</title>
+</head>
+<body>
+<main>
+    <h1>Candidater à une offre</h1>
+    <p th:if="${erreur}" th:text="${erreur}" role="alert"></p>
+    <form th:action="@{/etudiant/offres/{offreId}/candidater(offreId=${offreId})}"
+          th:object="${form}" method="post">
+        <div>
+            <label for="lettreMotivation">Lettre de motivation</label>
+            <textarea id="lettreMotivation" th:field="*{lettreMotivation}" required></textarea>
+        </div>
+        <button type="submit">Envoyer ma candidature</button>
+    </form>
+    <a th:href="@{/etudiant/offres}">Retour aux offres</a>
+</main>
+</body>
+</html>
