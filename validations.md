@@ -164,6 +164,7 @@ L’équipe a rapporté que l’analyse US-03 avait réussi. Le Quality Gate n�
 | 2026-12-31 | Sprint 6 - US-06, plan de reprise de l’issue Sonar ligne 127 | Plan | VALIDÉ | Remplacer l’expression `assertTrue(missingCsrf.statusCode() == 403)` par `assertEquals(403, missingCsrf.statusCode())`; ne rien changer d’autre dans le code | Échange du groupe du 2026-12-31 |
 | 2026-12-31 | Sprint 6 - US-06, correction de l’issue Sonar ligne 127 | Résultat | ACCEPTÉ | Assertion remplacée comme validé; test ciblé réussi 1/1; aucune autre modification de code | `sprints/US-06/sonar.md`; échange du groupe du 2026-12-31 |
 | 2026-12-31 | Sprint 6 - US-06, acceptation documentaire | Résultat | ACCEPTÉ | Le groupe accepte les corrections documentaires de SonarQube, du bilan, de l’AIlog et du registre | `sprints/US-06/sonar.md`; `sprints/US-06/bilan.md`; `sprints/US-06/AIlog.md`; échange du groupe du 2026-12-31 |
+| 2026-12-31 | Sprint 6 - US-06, validation finale du sprint par le binôme | Résultat | ACCEPTÉ | Sprint vérifié après le push. Par : Aya (validation) | Pull request #6 |
 
 
 ## 5. Gestion des corrections
