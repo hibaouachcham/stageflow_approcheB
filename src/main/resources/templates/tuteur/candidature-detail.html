@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Traiter une candidature — StageFlow Lite</title>
+</head>
+<body>
+<main>
+    <h1>Traiter une candidature</h1>
+    <p th:if="${erreur}" th:text="${erreur}" role="alert"></p>
+    <h2 th:text="${candidature.offre.titre}">Offre</h2>
+    <p>Étudiant : <span th:text="${candidature.etudiant.login}">identifiant étudiant</span></p>
+    <p>Statut actuel : <span th:text="${libellesStatut[candidature.statut]}">statut</span></p>
+    <p>Lettre de motivation :</p>
+    <p th:text="${candidature.lettreMotivation}">Lettre de motivation</p>
+    <form th:if="${!#lists.isEmpty(statuts)}" method="post"
+          th:action="@{/tuteur/candidatures/{id}/traiter(id=${candidature.id})}">
+        <label for="statut">Nouveau statut</label>
+        <select id="statut" name="statut" required>
+            <option th:each="statut : ${statuts}" th:value="${statut}"
+                    th:text="${statut == T(ma.stageflow.domain.candidature.StatutCandidature).EN_ETUDE ? 'En étude' : statut == T(ma.stageflow.domain.candidature.StatutCandidature).RETENUE ? 'Retenue' : 'Refusée'}">
+                En étude
+            </option>
+        </select>
+        <button type="submit">Enregistrer le statut</button>
+    </form>
+    <p th:if="${#lists.isEmpty(statuts)}">Cette candidature ne peut plus être traitée.</p>
+    <p><a th:href="@{/tuteur/candidatures}">Retour aux candidatures</a></p>
+</main>
+</body>
+</html>

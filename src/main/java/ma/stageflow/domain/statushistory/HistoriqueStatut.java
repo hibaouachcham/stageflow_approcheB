@@ -16,6 +16,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.UUID;
 
 @Entity
@@ -59,7 +60,7 @@ public class HistoriqueStatut {
                             StatutOffre ancienStatut, StatutOffre nouveauStatut, String motifRefus) {
         this.offre = offre;
         this.auteur = auteur;
-        this.dateHeure = dateHeure;
+        this.dateHeure = dateHeure.truncatedTo(ChronoUnit.MICROS);
         this.ancienStatut = ancienStatut;
         this.nouveauStatut = nouveauStatut;
         this.motifRefus = motifRefus;
