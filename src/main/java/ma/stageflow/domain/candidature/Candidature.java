@@ -1,8 +1,10 @@
 package ma.stageflow.domain.candidature;
 
 import ma.stageflow.domain.offer.Offre;
+import ma.stageflow.domain.statushistory.HistoriqueStatutCandidature;
 import ma.stageflow.domain.user.User;
 import jakarta.persistence.Column;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -12,10 +14,14 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 
 import java.util.UUID;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 
 /** Candidature déposée par un étudiant sur une offre. */
 @Entity
@@ -42,6 +48,9 @@ public class Candidature {
     @Column(nullable = false, length = 24)
     private StatutCandidature statut;
 
+    @OneToMany(mappedBy = "candidature", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<HistoriqueStatutCandidature> historiqueStatuts = new ArrayList<>();
+
     protected Candidature() {
     }
 
@@ -55,6 +64,7 @@ public class Candidature {
         this.offre = offre;
         this.lettreMotivation = lettreMotivation;
         this.statut = StatutCandidature.SOUMISE;
+        this.historiqueStatuts = new ArrayList<>();
     }
 
     public UUID getId() {
@@ -75,5 +85,34 @@ public class Candidature {
 
     public StatutCandidature getStatut() {
         return statut;
+    }
+
+    public List<HistoriqueStatutCandidature> getHistoriqueStatuts() {
+        return List.copyOf(historiqueStatuts);
+    }
+
+    public void transitionner(User auteur, Instant dateHeure, StatutCandidature nouveauStatut) {
+        if (auteur == null || dateHeure == null || nouveauStatut == null || !transitionAutorisee(nouveauStatut)) {
+            throw new IllegalArgumentException("Transition de candidature interdite.");
+        }
+        historiqueStatuts.add(new HistoriqueStatutCandidature(this, auteur, dateHeure, statut, nouveauStatut));
+        statut = nouveauStatut;
+    }
+
+    public boolean transitionAutorisee(StatutCandidature nouveauStatut) {
+        return transitionAutorisee(statut, nouveauStatut);
+    }
+
+    public static boolean transitionAutorisee(StatutCandidature statutActuel,
+                                               StatutCandidature nouveauStatut) {
+        if (statutActuel == null || nouveauStatut == null) {
+            return false;
+        }
+        return switch (statutActuel) {
+            case SOUMISE -> nouveauStatut == StatutCandidature.EN_ETUDE;
+            case EN_ETUDE -> nouveauStatut == StatutCandidature.RETENUE
+                    || nouveauStatut == StatutCandidature.REFUSEE;
+            case RETENUE, REFUSEE, RETIREE -> false;
+        };
     }
 }
