@@ -48,6 +48,9 @@ public class Candidature {
     @Column(nullable = false, length = 24)
     private StatutCandidature statut;
 
+    @Column(name = "poste_attribue", nullable = false)
+    private boolean posteAttribue;
+
     @OneToMany(mappedBy = "candidature", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<HistoriqueStatutCandidature> historiqueStatuts = new ArrayList<>();
 
@@ -87,8 +90,28 @@ public class Candidature {
         return statut;
     }
 
+    public boolean isPosteAttribue() {
+        return posteAttribue;
+    }
+
     public List<HistoriqueStatutCandidature> getHistoriqueStatuts() {
         return List.copyOf(historiqueStatuts);
+    }
+
+    public void attribuerPoste() {
+        if (statut != StatutCandidature.RETENUE || posteAttribue) {
+            throw new IllegalStateException("Seule une candidature retenue non attribuée peut recevoir un poste.");
+        }
+        posteAttribue = true;
+    }
+
+    public void retirerAutomatiquement(User auteur, Instant dateHeure) {
+        if (auteur == null || dateHeure == null || !retraitAutomatiqueAutorise(statut)) {
+            throw new IllegalArgumentException("Retrait automatique de candidature interdit.");
+        }
+        historiqueStatuts.add(new HistoriqueStatutCandidature(
+                this, auteur, dateHeure, statut, StatutCandidature.RETIREE));
+        statut = StatutCandidature.RETIREE;
     }
 
     public void transitionner(User auteur, Instant dateHeure, StatutCandidature nouveauStatut) {
@@ -101,6 +124,12 @@ public class Candidature {
 
     public boolean transitionAutorisee(StatutCandidature nouveauStatut) {
         return transitionAutorisee(statut, nouveauStatut);
+    }
+
+    private static boolean retraitAutomatiqueAutorise(StatutCandidature statutActuel) {
+        return statutActuel == StatutCandidature.SOUMISE
+                || statutActuel == StatutCandidature.EN_ETUDE
+                || statutActuel == StatutCandidature.RETENUE;
     }
 
     public static boolean transitionAutorisee(StatutCandidature statutActuel,

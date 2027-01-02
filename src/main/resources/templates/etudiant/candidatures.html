@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mes candidatures — StageFlow Lite</title>
+</head>
+<body>
+<main>
+    <h1>Mes candidatures</h1>
+    <p th:if="${message}" th:text="${message}"></p>
+    <p th:if="${erreur}" role="alert" th:text="${erreur}"></p>
+    <p th:if="${#lists.isEmpty(candidatures)}">Aucune candidature à afficher.</p>
+    <ul th:if="${!#lists.isEmpty(candidatures)}">
+        <li th:each="candidature : ${candidatures}">
+            <h2 th:text="${candidature.offre.titre}">Offre</h2>
+            <p>Statut : <span th:text="${libellesStatut[candidature.statut]}">Statut</span></p>
+            <p th:if="${candidature.posteAttribue}">Poste attribué</p>
+            <form th:if="${candidature.statut.name() == 'RETENUE' and !candidature.posteAttribue}"
+                  method="post"
+                  th:action="@{/etudiant/candidatures/{id}/accepter(id=${candidature.id})}">
+                <button type="submit">Accepter</button>
+            </form>
+        </li>
+    </ul>
+    <p><a th:href="@{/etudiant/offres}">Consulter les offres</a></p>
+</main>
+</body>
+</html>

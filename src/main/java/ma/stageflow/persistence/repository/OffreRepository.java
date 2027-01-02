@@ -2,8 +2,10 @@ package ma.stageflow.persistence.repository;
 
 import ma.stageflow.domain.offer.Offre;
 import ma.stageflow.domain.offer.StatutOffre;
+import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -12,6 +14,10 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface OffreRepository extends JpaRepository<Offre, UUID> {
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select offer from Offre offer where offer.id = :id")
+    Optional<Offre> findByIdForUpdate(@Param("id") UUID id);
+
     @Override
     @EntityGraph(attributePaths = {"tuteurProprietaire", "entreprise", "filiereCiblee", "historiqueStatuts",
             "historiqueStatuts.auteur"})

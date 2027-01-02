@@ -124,6 +124,15 @@ public class Offre {
         statut = StatutOffre.PUBLIEE;
     }
 
+    public void pourvoir(User auteur, Instant dateHeure) {
+        if (statut != StatutOffre.PUBLIEE) {
+            throw new IllegalStateException("Seule une offre publiée peut être pourvue.");
+        }
+        historiqueStatuts.add(new HistoriqueStatut(
+                this, auteur, dateHeure, statut, StatutOffre.POURVUE));
+        statut = StatutOffre.POURVUE;
+    }
+
     public void refuser(User auteur, Instant dateHeure, String motifRefus) {
         if (statut != StatutOffre.SOUMISE) {
             throw new IllegalStateException("Seule une offre soumise peut être refusée.");

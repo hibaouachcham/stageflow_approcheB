@@ -22,6 +22,7 @@ public class SecurityConfiguration {
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers("/login").permitAll()
                         .requestMatchers("/etudiant/offres", "/etudiant/offres/**").hasRole("ETUDIANT")
+                        .requestMatchers("/etudiant/candidatures", "/etudiant/candidatures/**").hasRole("ETUDIANT")
                         .requestMatchers("/tuteur/candidatures", "/tuteur/candidatures/**").hasRole("TUTEUR")
                         .anyRequest().authenticated())
                 .formLogin(form -> form

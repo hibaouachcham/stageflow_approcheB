@@ -16,6 +16,9 @@
     <p th:if="${role == 'ROLE_TUTEUR'}">
         <a th:href="@{/tuteur/candidatures}">Candidatures reçues</a>
     </p>
+    <p th:if="${role == 'ROLE_ETUDIANT'}">
+        <a th:href="@{/etudiant/candidatures}">Mes candidatures</a>
+    </p>
     <form method="post" th:action="@{/logout}">
         <button type="submit">Se déconnecter</button>
     </form>
